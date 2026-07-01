@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2025, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -241,25 +241,25 @@ public class ImageResourcesTreeTest {
 
     static void assertNonEmptyLink(ModuleLink link, String modName) {
         assertEquals(modName, link.name(), "Unexpected module name: " + link);
-        assertTrue(link.hasResources(), "Expected non-empty linkerence: " + link);
+        assertTrue(link.hasResources(), "Expected non-empty link: " + link);
         assertFalse(link.isPreviewOnly(), "Expected not preview-only: " + link);
     }
 
     static void assertEmptyLink(ModuleLink link, String modName) {
         assertEquals(modName, link.name(), "Unexpected module name: " + link);
-        assertFalse(link.hasResources(), "Expected empty linkerence: " + link);
+        assertFalse(link.hasResources(), "Expected empty link: " + link);
         assertFalse(link.isPreviewOnly(), "Expected not preview-only: " + link);
     }
 
     static void assertNonEmptyPreviewOnlyLink(ModuleLink link, String modName) {
         assertEquals(modName, link.name(), "Unexpected module name: " + link);
-        assertTrue(link.hasResources(), "Expected empty linkerence: " + link);
+        assertTrue(link.hasResources(), "Expected non-empty link: " + link);
         assertTrue(link.isPreviewOnly(), "Expected preview-only: " + link);
     }
 
     static void assertEmptyPreviewOnlyLink(ModuleLink link, String modName) {
         assertEquals(modName, link.name(), "Unexpected module name: " + link);
-        assertFalse(link.hasResources(), "Expected empty linkerence: " + link);
+        assertFalse(link.hasResources(), "Expected empty link: " + link);
         assertTrue(link.isPreviewOnly(), "Expected preview-only: " + link);
     }
 }

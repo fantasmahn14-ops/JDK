@@ -169,9 +169,9 @@ public class ImageLocation {
      *
      * <p>Based on the module links, the flags are:
      * <ul>
-     *     <li>{@code FLAGS_HAS_PREVIEW_VERSION} if <em>any</em> referenced
+     *     <li>{@code FLAGS_HAS_PREVIEW_VERSION} if <em>any</em> linked
      *     package has a preview version.
-     *     <li>{@code FLAGS_IS_PREVIEW_ONLY} if <em>all</em> referenced packages
+     *     <li>{@code FLAGS_IS_PREVIEW_ONLY} if <em>all</em> linked packages
      *     are preview only.
      * </ul>
      *

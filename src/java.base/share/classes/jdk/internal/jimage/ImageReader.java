@@ -325,7 +325,7 @@ public final class ImageReader implements AutoCloseable {
                 ImageLocation pkgDir = getLocation(offsets.get(i));
                 int flags = pkgDir.getFlags();
                 // A package subdirectory is "preview only" if all the modules
-                // it references have that package marked as preview only.
+                // it links have that package marked as preview only.
                 // Skipping these entries avoids empty package subdirectories.
                 if (previewMode || !ImageLocation.isPreviewOnly(flags)) {
                     pkgDirs.add(ensureCached(newDirectory(pkgDir.getFullName())));

@@ -98,6 +98,8 @@ public final class ModuleLink implements Comparable<ModuleLink> {
     /**
      * Returns the appropriate FLAGS_PKG_HAS_XXX_VERSION constant according to
      * whether the associated package is defined for preview mode.
+     *
+     * @param isPreview whether the associated package is defined for preview mode.
      */
     private static int previewFlag(boolean isPreview) {
         return isPreview ? FLAGS_PKG_HAS_PREVIEW_VERSION : FLAGS_PKG_HAS_NORMAL_VERSION;
@@ -261,7 +263,7 @@ public final class ModuleLink implements Comparable<ModuleLink> {
     public static void write(
             List<ModuleLink> links, IntBuffer buffer, Function<String, Integer> nameEncoder) {
         if (links.isEmpty()) {
-            throw new IllegalArgumentException("References list must be non-empty");
+            throw new IllegalArgumentException("Links list must be non-empty");
         }
         int expectedCapacity = 2 * links.size();
         if (buffer.capacity() != expectedCapacity) {
@@ -271,13 +273,13 @@ public final class ModuleLink implements Comparable<ModuleLink> {
         // This catches exact duplicates in the list.
         links.stream().reduce((lhs, rhs) -> {
             if (lhs.compareTo(rhs) >= 0) {
-                throw new IllegalArgumentException("References must be strictly ordered: " + links);
+                throw new IllegalArgumentException("Links must be strictly ordered: " + links);
             }
             return rhs;
         });
-        // Distinct references can have the same name (but we don't allow this).
+        // Distinct links can have the same name (but we don't allow this).
         if (links.stream().map(ModuleLink::name).distinct().count() != links.size()) {
-            throw new IllegalArgumentException("Module links names must be unique: " + links);
+            throw new IllegalArgumentException("Module link names must be unique: " + links);
         }
         if (links.stream().filter(ModuleLink::hasResources).count() > 1) {
             throw new IllegalArgumentException("At most one module link can have resources: " + links);

@@ -143,7 +143,7 @@ public final class ModuleLinkTest {
 
     @Test
     public void writeBuffer_badOrdering() {
-        // Badly ordered because preview references should come first.
+        // Badly ordered because preview links should come first.
         List<ModuleLink> links = Arrays.asList(
                 forEmptyPackage("alpha", false),
                 forEmptyPackage("beta", true));

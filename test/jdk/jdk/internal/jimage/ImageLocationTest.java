@@ -48,7 +48,7 @@ public class ImageLocationTest {
     @ValueSource(strings = {
             "/modules/modfoo/com",
             "/modules/modfoo/com/foo/Foo.class"})
-    public void getFlags_resourceNames(String name) {
+    public void getPreviewFlags_resourceNames(String name) {
         String previewName = previewName(name);
 
         int noPreviewFlags =
@@ -74,12 +74,12 @@ public class ImageLocationTest {
             "/modules/modfoo",
             "/modules/modfoo/META-INF",
             "/modules/modfoo/META-INF/module-info.class"})
-    public void getFlags_zero(String name) {
+    public void getPreviewFlags_zero(String name) {
         assertEquals(0, ImageLocation.getPreviewFlags(name, Set.of(name)::contains));
     }
 
     @Test
-    public void getFlags_packageFlags() {
+    public void getPreviewFlags_packageFlags() {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> ImageLocation.getPreviewFlags("/packages/pkgname", p -> true));
@@ -115,7 +115,7 @@ public class ImageLocationTest {
                 ModuleLink.forEmptyPackage("modbar", true),
                 ModuleLink.forEmptyPackage("modbaz", true));
         int previewOnlyFlags = ImageLocation.getPackageFlags(links);
-        // Note the asymmetry between this and the getFlags() case. Unlike
+        // Note the asymmetry between this and the getPreviewFlags() case. Unlike
         // module resources, there is no concept of a separate package directory
         // existing in the preview namespace, so a single entry serves both
         // purposes, and hasPreviewVersion() and isPreviewOnly() can both be set.
